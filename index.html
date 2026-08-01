@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>La Clinique Nexperio — Bilan de Santé IA & calculateurs</title>
+<meta name="description" content="Le cabinet du Dr Digital : diagnostic IA gratuit et calculateurs pour PME & ETI françaises. Un symptôme, une ordonnance." />
+<style>
+  :root{
+    --teal:#0E7C7B; --teal-deep:#0B5E5D; --cream:#FBF7F0; --ink:#0B2027;
+    --coral:#F26B5E; --amber:#E8A03D; --line:#E4DCCE; --white:#ffffff;
+    --ok:#2E9E6B; --shadow:0 10px 30px rgba(11,32,39,.08);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .4em}
+  a{color:var(--teal-deep)}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  header.top{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  header.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+  .logo{display:flex;align-items:center;gap:9px;font-weight:700;cursor:pointer;font-size:17px}
+  .logo .dot{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:16px}
+  header.top nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+  header.top nav a{font-size:13px;text-decoration:none;color:var(--ink);padding:7px 11px;border-radius:8px;cursor:pointer}
+  header.top nav a:hover{background:var(--cream)}
+  .hero{background:linear-gradient(160deg,#0E7C7B 0%,#0B5E5D 100%);color:#fff;padding:54px 0 60px}
+  .hero .wrap{max-width:820px}
+  .hero .kicker{text-transform:uppercase;letter-spacing:.14em;font-size:12px;opacity:.85;margin-bottom:14px}
+  .hero h1{color:#fff;font-size:38px}
+  .hero p{font-size:18px;opacity:.94;max-width:640px}
+  .btn{display:inline-block;background:var(--coral);color:#fff;text-decoration:none;padding:13px 22px;border-radius:10px;
+    font-weight:700;border:none;cursor:pointer;font-size:15px;transition:transform .06s ease,filter .12s}
+  .btn:hover{filter:brightness(1.06)}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.6);color:#fff}
+  .btn.teal{background:var(--teal)}
+  .btn.block{display:block;width:100%;text-align:center}
+  section.body{padding:46px 0}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:680px){.grid{grid-template-columns:1fr}.hero h1{font-size:30px}}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+  .card .ico{width:42px;height:42px;border-radius:11px;background:#E9F4F3;color:var(--teal-deep);display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+  .card h3{font-size:20px}
+  .card p{margin:.2em 0 1em;font-size:14.5px;color:#3a4a50}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--teal-deep);background:#E9F4F3;padding:4px 9px;border-radius:20px;margin-bottom:8px}
+  .muted{color:#5a6a70;font-size:13.5px}
+  /* Tool shell */
+  .tool{max-width:720px}
+  .progress{height:7px;background:var(--line);border-radius:20px;overflow:hidden;margin:6px 0 22px}
+  .progress > i{display:block;height:100%;background:var(--teal);width:0;transition:width .25s}
+  .q-num{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);font-weight:700}
+  fieldset{border:none;padding:0;margin:0 0 8px}
+  .opt{display:flex;gap:11px;align-items:flex-start;border:1.5px solid var(--line);border-radius:11px;padding:13px 14px;margin:9px 0;cursor:pointer;background:#fff;transition:border-color .1s,background .1s}
+  .opt:hover{border-color:var(--teal)}
+  .opt.sel{border-color:var(--teal);background:#F1FAF9}
+  .opt input{margin-top:3px}
+  .opt span{font-size:15px}
+  .field{margin:12px 0}
+  .field label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+  .field input, .field select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:15px;background:#fff}
+  .field .hint{font-size:12px;color:#7a8a90;margin-top:3px}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media(max-width:560px){.row2{grid-template-columns:1fr}}
+  .nav-btns{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+  .link-back{background:none;border:none;color:var(--teal-deep);cursor:pointer;font-size:14px;padding:8px 4px}
+  /* Result / ordonnance */
+  .ordonnance{border:2px dashed var(--teal);border-radius:14px;padding:22px;background:#F7FCFB;position:relative;margin-top:8px}
+  .ordonnance:before{content:"℞";position:absolute;top:14px;right:18px;font-size:40px;color:var(--teal);opacity:.25;font-family:Georgia,serif}
+  .result-nums{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+  @media(max-width:560px){.result-nums{grid-template-columns:1fr}}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat .v{font-size:26px;font-weight:800;font-family:Georgia,serif;color:var(--teal-deep)}
+  .stat .l{font-size:12.5px;color:#5a6a70}
+  .gauge{height:12px;border-radius:20px;background:linear-gradient(90deg,#F26B5E,#E8A03D,#2E9E6B);position:relative;margin:14px 0 6px}
+  .gauge > i{position:absolute;top:-5px;width:4px;height:22px;background:var(--ink);border-radius:3px;transform:translateX(-2px)}
+  .locked{filter:blur(6px);user-select:none;pointer-events:none}
+  .capture{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:16px}
+  .consent{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:#5a6a70;margin:12px 0}
+  .consent input{margin-top:3px}
+  .err{color:var(--coral);font-size:13px;margin-top:8px;display:none}
+  .hidden{display:none}
+  footer{border-top:1px solid var(--line);background:#fff;padding:30px 0;margin-top:20px;font-size:13px;color:#5a6a70}
+  footer a{color:var(--teal-deep)}
+  .pill-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .pill-links a{text-decoration:none;border:1px solid var(--line);padding:7px 12px;border-radius:20px;font-size:13px}
+  .badge-sev{display:inline-block;padding:5px 12px;border-radius:20px;font-weight:700;font-size:14px;color:#fff}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="logo" onclick="go('home')"><span class="dot">🩺</span> La Clinique Nexperio</div>
+    <nav>
+      <a onclick="go('bilan')">Bilan de Santé IA</a>
+      <a onclick="go('marge')">Marge eCommerce</a>
+      <a onclick="go('recrutement')">Coût recrutement</a>
+      <a onclick="go('roi')">ROI automatisation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <strong>La Clinique Nexperio</strong> — le cabinet du Dr Digital pour PME & ETI françaises.<br/>
+    Diagnostic &amp; accompagnement : <a href="https://www.nexperio.com" target="_blank" rel="noopener">nexperio.com</a> ·
+    Outils en autonomie : <a href="https://nexperio.tech" target="_blank" rel="noopener">nexperio.tech</a> ·
+    Consultations : <a href="https://docdigital.fr" target="_blank" rel="noopener">docdigital.fr</a>
+    <div class="pill-links">
+      <a href="https://www.atelierduchatbot.com" target="_blank" rel="noopener">Atelier du Chatbot</a>
+      <a href="https://www.role2match.com" target="_blank" rel="noopener">Role2Match</a>
+      <a href="https://vurto.ai" target="_blank" rel="noopener">Vurto</a>
+      <a href="https://www.nexperio.com/cas-de-guerison" target="_blank" rel="noopener">Cas de guérison</a>
+    </div>
+    <p class="muted" style="margin-top:14px">Vos données sont traitées par Nexperio pour vous envoyer votre résultat et, le cas échéant, des communications en lien avec celui-ci. Conservation 36 mois, suppression sur demande à contact@nexperio.com.</p>
+  </div>
+</footer>
+
+<script>
+/* ---------------- Supabase (write-only capture) ---------------- */
+const SB_URL = "https://qarqnjzixkkunhdzgule.supabase.co";
+const SB_KEY = "sb_publishable_3xuBGegF0JxWO8tnrQoXkA_tSgoh1TO";
+function getUTM(){
+  const p = new URLSearchParams(location.search); const o={};
+  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(k=>{ if(p.get(k)) o[k]=p.get(k); });
+  return Object.keys(o).length?o:null;
+}
+async function saveLead(row){
+  try{
+    const res = await fetch(SB_URL+"/rest/v1/lead_magnet_contacts",{
+      method:"POST",
+      headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},
+      body:JSON.stringify(row)
+    });
+    return res.ok; // insert-only: no .select(), pas de RETURNING (policy anon = write-only)
+  }catch(e){ return false; }
+}
+function emailOk(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+function eur(n){ return (Math.round(n*100)/100).toLocaleString("fr-FR",{minimumFractionDigits:0,maximumFractionDigits:2})+" €"; }
+function pct(n){ return (Math.round(n*10)/10).toLocaleString("fr-FR")+" %"; }
+const app = document.getElementById("app");
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+/* ---------------- Router ---------------- */
+const routes = { home:renderHome, bilan:renderBilan, marge:renderMarge, recrutement:renderRecrutement, roi:renderRoi };
+function go(name){ location.hash = "#/"+name; }
+function router(){
+  const name = (location.hash.replace(/^#\//,"")||"home");
+  (routes[name]||renderHome)();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",router);
+
+/* ---------------- Home ---------------- */
+function renderHome(){
+  app.innerHTML = `
+  <div class="hero"><div class="wrap">
+    <div class="kicker">Le cabinet du Dr Digital</div>
+    <h1>Votre entreprise a-t-elle un Retard Aigu de Transformation IA&nbsp;?</h1>
+    <p>Un symptôme, une ordonnance. Passez un diagnostic gratuit ou chiffrez ce que vos angles morts vous coûtent. Pensé pour les PME &amp; ETI françaises.</p>
+    <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn" onclick="go('bilan')">Faire mon Bilan de Santé IA (3 min)</button>
+      <a class="btn ghost" href="https://www.nexperio.com" target="_blank" rel="noopener">Audit gratuit 48h</a>
+    </div>
+  </div></div>
+  <section class="body"><div class="wrap">
+    <span class="tag">Les consultations gratuites</span>
+    <h2>Choisissez votre examen</h2>
+    <p class="muted" style="max-width:620px">Chaque outil se termine par une ordonnance personnalisée qui vous oriente vers le bon traitement — accompagnement sur nexperio.com, outils en autonomie sur nexperio.tech, ou consultation sur docdigital.fr.</p>
+    <div class="grid" style="margin-top:22px">
+      <div class="card"><div class="ico">🩺</div><h3>Le Bilan de Santé IA</h3>
+        <p>10 questions, 3 minutes. Votre score de maturité IA/digitale sur 24, votre palier clinique et une ordonnance adaptée à votre secteur et votre taille.</p>
+        <button class="btn teal block" onclick="go('bilan')">Démarrer le diagnostic</button></div>
+      <div class="card"><div class="ico">💶</div><h3>Marge &amp; Pricing eCommerce</h3>
+        <p>Votre prix de vente tue-t-il votre marge sans que vous le sachiez ? Marge nette réelle par commande, coût des retours et de la pub.</p>
+        <button class="btn teal block" onclick="go('marge')">Calculer ma marge réelle</button></div>
+      <div class="card"><div class="ico">🧲</div><h3>Coût caché du recrutement</h3>
+        <p>Combien vous coûte vraiment un recrutement qui traîne ? Temps interne, postes vacants et recrutements ratés, chiffrés à l'année.</p>
+        <button class="btn teal block" onclick="go('recrutement')">Chiffrer mon coût caché</button></div>
+      <div class="card"><div class="ico">🤖</div><h3>ROI de l'automatisation</h3>
+        <p>Combien vous coûtent les questions que vous répétez tous les jours ? Temps libéré, économie annuelle et délai de rentabilité d'un chatbot.</p>
+        <button class="btn teal block" onclick="go('roi')">Calculer mon ROI</button></div>
+    </div>
+  </div></section>`;
+}
+
+/* ---------------- A1 : Bilan de Santé IA ---------------- */
+const QUIZ = [
+  {k:"q1_strategie",t:"Avez-vous une feuille de route IA/digitale formalisée pour les 12 prochains mois ?",o:[
+    ["Non, aucune réflexion engagée",0],["On en parle en interne mais rien n'est écrit",1],
+    ["Une feuille de route existe mais n'est pas suivie",2],["Oui, formalisée, budgétée et suivie trimestriellement",3]]},
+  {k:"q2_donnees",t:"Où vivent les données de votre entreprise (clients, ventes, stocks) ?",o:[
+    ["Éparpillées entre Excel, emails et mémoire des équipes",0],["Dans plusieurs outils non connectés entre eux",1],
+    ["Centralisées dans un ou deux outils, partiellement fiables",2],["Centralisées, propres et exploitables en temps réel",3]]},
+  {k:"q3_outils",t:"Quel est votre niveau d'équipement en outils numériques métier (CRM, ERP, caisse connectée…) ?",o:[
+    ["Aucun outil digital, tout est géré manuellement/sur papier",0],["Un outil basique (tableur ou logiciel isolé)",1],
+    ["Un ou plusieurs outils métier, utilisés partiellement",2],["Suite d'outils intégrés, utilisée au quotidien par toute l'équipe",3]]},
+  {k:"q4_equipe_ia",t:"Votre équipe utilise-t-elle des outils d'IA générative (ChatGPT et équivalents) au quotidien ?",o:[
+    ["Jamais, c'est interdit ou inconnu en interne",0],["Quelques initiatives isolées, sans cadre",1],
+    ["Utilisation régulière par certains, sans formation officielle",2],["Usage encadré, formé, avec des cas d'usage par poste",3]]},
+  {k:"q5_automatisation",t:"Combien de tâches répétitives (relances, facturation, réponses clients…) sont automatisées chez vous ?",o:[
+    ["Aucune, tout est fait manuellement",0],["Une ou deux tâches automatisées de façon basique",1],
+    ["Plusieurs process automatisés mais non connectés",2],["La majorité des tâches répétitives automatisées et orchestrées",3]]},
+  {k:"q6_visibilite",t:"Comment évaluez-vous votre visibilité en ligne (Google, réseaux, avis, IA génératives) ?",o:[
+    ["Quasi invisible, pas de site à jour ni de fiche Google",0],["Présence basique mais peu active ou obsolète",1],
+    ["Présence active mais résultats irréguliers",2],["Très visible, y compris dans les réponses des IA génératives",3]]},
+  {k:"q7_relation_client",t:"Comment vos clients interagissent-ils avec vous en dehors des horaires d'ouverture ?",o:[
+    ["Ils ne peuvent pas, il faut nous appeler ou passer en boutique",0],["Un formulaire de contact, réponse sous plusieurs jours",1],
+    ["Un chat ou formulaire avec réponse sous 24h",2],["Un assistant/chatbot 24/7 qui répond ou qualifie la demande",3]]},
+  {k:"q8_pilotage",t:"Disposez-vous d'indicateurs de performance (CA, marge, conversion, coût d'acquisition…) suivis régulièrement ?",o:[
+    ["Non, aucun suivi structuré",0],["Quelques chiffres regardés ponctuellement",1],
+    ["Un tableau de bord existe mais peu utilisé pour décider",2],["Un pilotage régulier, décisions prises à partir des chiffres",3]]},
+];
+const VERTICALS = ["eCommerce / Retail","Services B2B","Industrie / PME","Recrutement / RH","Restauration / CHR","Dirigeants / Codir"];
+const SIZES = ["TPE — moins de 10 salariés","PME — de 10 à 250 salariés","ETI — plus de 250 salariés"];
+// ordonnance[vertical][palierIndex] -> {txt, cta:{label,href}}
+const NEX = {href:"https://www.nexperio.com",label:"Demander mon audit gratuit 48h (nexperio.com)"};
+const DDX = {href:"https://docdigital.fr",label:"Réserver mon Diagnostic Express — 95€ (docdigital.fr)"};
+function tool(href,label){return {href,label};}
+const ORDO = {
+  "eCommerce / Retail":[
+    {txt:"Votre boutique tourne sans données fiables ni automatisation : c'est le profil type de la marge qui fond sans qu'on la voie partir. Une consultation immédiate s'impose.",cta:DDX},
+    {txt:"Vous avez des outils mais pricing, retours et acquisition ne sont pas pilotés ensemble. Un audit resserre l'étau avant la prochaine campagne.",cta:NEX},
+    {txt:"Les fondations e-commerce sont posées ; il manque la coordination pricing / visibilité IA / automatisation du support.",cta:NEX},
+    {txt:"Boutique bien pilotée : passez en autonomie sur votre visibilité dans les IA génératives.",cta:tool("https://vurto.ai","Découvrir Vurto — visibilité IA (nexperio.tech)")}],
+  "Services B2B":[
+    {txt:"Prospection, devis et suivi client reposent sur des process manuels non tracés : le cycle de vente saigne du temps commercial.",cta:DDX},
+    {txt:"Vos outils existent mais ne parlent pas entre eux ; le pilotage commercial reste au feeling.",cta:NEX},
+    {txt:"La base est saine ; reste à automatiser la relation client hors heures ouvrées pour ne plus perdre de leads.",cta:NEX},
+    {txt:"Structure bien équipée : automatisez la qualification entrante pour libérer du temps commercial.",cta:tool("https://www.atelierduchatbot.com","Découvrir l'Atelier du Chatbot (nexperio.tech)")}],
+  "Industrie / PME":[
+    {txt:"Production, stocks et administratif fonctionnent en silos, sans données centralisées : risque d'erreur et de surcoût élevé.",cta:DDX},
+    {txt:"Des outils métier existent mais l'automatisation administrative (facturation, relances) reste quasi absente.",cta:NEX},
+    {txt:"Les process sont posés ; reste à automatiser la partie administrative pour dégager du temps d'atelier.",cta:NEX},
+    {txt:"Pilotage solide : automatisez ce qui reste manuel côté facturation pour gagner en fiabilité.",cta:tool("https://nexperio.tech","Découvrir Facturio (nexperio.tech)")}],
+  "Recrutement / RH":[
+    {txt:"Le recrutement se fait au fil de l'eau, sans outil ni process : chaque poste vacant coûte cher en temps caché.",cta:DDX},
+    {txt:"Des outils RH existent mais le sourcing et le matching restent manuels et chronophages.",cta:NEX},
+    {txt:"Le process RH tient la route ; reste à automatiser le tri et le matching des candidatures.",cta:NEX},
+    {txt:"RH bien structurées : passez à l'automatisation du matching pour accélérer sans recruter plus de recruteurs.",cta:tool("https://www.role2match.com","Découvrir Role2Match (nexperio.tech)")}],
+  "Restauration / CHR":[
+    {txt:"Réservations, avis clients et commandes en ligne ne sont pas pilotés : l'établissement perd des couverts sans le savoir.",cta:DDX},
+    {txt:"Présence en ligne irrégulière, pas de traitement automatisé des demandes hors service.",cta:NEX},
+    {txt:"Bonne base de visibilité ; il manque l'automatisation des réservations et questions récurrentes.",cta:NEX},
+    {txt:"Établissement bien visible : automatisez réservations et FAQ pour libérer la salle.",cta:tool("https://www.atelierduchatbot.com","Découvrir l'Atelier du Chatbot (nexperio.tech)")}],
+  "Dirigeants / Codir":[
+    {txt:"Le Codir pilote à l'instinct, sans tableau de bord ni feuille de route IA : le risque stratégique est réel.",cta:DDX},
+    {txt:"Des initiatives IA existent dans l'organisation mais aucune vision transverse ne les relie.",cta:NEX},
+    {txt:"La direction a une vision ; reste à l'ancrer dans un plan d'action structuré par fonction.",cta:NEX},
+    {txt:"Pilotage mature : passez en veille active sur la visibilité de l'entreprise dans les IA génératives.",cta:tool("https://vurto.ai","Découvrir Vurto — visibilité IA (nexperio.tech)")}]
+};
+const PALIERS = [
+  {name:"RATIA Sévère",color:"#F26B5E",desc:"Diagnostic d'urgence. L'entreprise fonctionne quasiment sans données centralisées, sans outils, sans automatisation ni visibilité. Chaque mois sans traitement aggrave l'écart face à des concurrents déjà équipés."},
+  {name:"RATIA Modéré",color:"#E8A03D",desc:"Symptômes installés mais réversibles. Quelques outils et initiatives existent, mais isolés et non coordonnés. Le patient fonctionne, en sous-régime chronique. Un traitement structuré évite la rechute."},
+  {name:"RATIA Léger",color:"#7BB661",desc:"Convalescence avancée. Les fondations sont là, mais la coordination entre briques manque et le pilotage par la donnée reste partiel. Un ajustement ciblé fait passer de stable à optimal."},
+  {name:"Sous contrôle",color:"#2E9E6B",desc:"Bilan rassurant. Vous pilotez données, outils, équipe et automatisation de façon cohérente. Le risque n'est plus le retard mais le relâchement : sans veille continue, l'avance s'érode."}
+];
+function palierIndex(score){ if(score<=6)return 0; if(score<=13)return 1; if(score<=19)return 2; return 3; }
+let quizState = {answers:{}, vertical:"", size:"", idx:0, startTs:Date.now()};
+function renderBilan(){
+  quizState = {answers:{}, vertical:"", size:"", idx:0, startTs:Date.now()};
+  drawQuizStep();
+}
+function drawQuizStep(){
+  const total = QUIZ.length + 2; // 8 + vertical + size
+  const i = quizState.idx;
+  const progress = Math.round((i/(total))*100);
+  let inner="";
+  if(i < QUIZ.length){
+    const q = QUIZ[i];
+    inner = `<div class="q-num">Question ${i+1}/${total}</div>
+      <h2>${esc(q.t)}</h2>
+      <fieldset>${q.o.map((op,j)=>`
+        <label class="opt ${quizState.answers[q.k]===j?'sel':''}" onclick="pickOpt('${q.k}',${j})">
+          <input type="radio" name="${q.k}" ${quizState.answers[q.k]===j?'checked':''}/>
+          <span>${esc(op[0])}</span></label>`).join("")}</fieldset>`;
+  } else if(i === QUIZ.length){
+    inner = `<div class="q-num">Question ${i+1}/${total} — segmentation</div>
+      <h2>Quel secteur décrit le mieux votre activité ?</h2>
+      <fieldset>${VERTICALS.map(v=>`
+        <label class="opt ${quizState.vertical===v?'sel':''}" onclick="pickSeg('vertical','${esc(v)}')">
+          <input type="radio" name="vertical" ${quizState.vertical===v?'checked':''}/><span>${esc(v)}</span></label>`).join("")}</fieldset>`;
+  } else {
+    inner = `<div class="q-num">Question ${i+1}/${total} — segmentation</div>
+      <h2>Quelle est la taille de votre structure ?</h2>
+      <fieldset>${SIZES.map(s=>`
+        <label class="opt ${quizState.size===s?'sel':''}" onclick="pickSeg('size','${esc(s)}')">
+          <input type="radio" name="size" ${quizState.size===s?'checked':''}/><span>${esc(s)}</span></label>`).join("")}</fieldset>`;
+  }
+  const canNext = (i<QUIZ.length) ? (quizState.answers[QUIZ[i].k]!==undefined)
+                : (i===QUIZ.length ? !!quizState.vertical : !!quizState.size);
+  const lastStep = (i === total-1);
+  app.innerHTML = `<section class="body"><div class="wrap tool">
+    <button class="link-back" onclick="go('home')">← La Clinique</button>
+    <div class="tag">🩺 Bilan de Santé IA</div>
+    <div class="progress"><i style="width:${progress}%"></i></div>
+    ${inner}
+    <div class="nav-btns">
+      <button class="link-back" ${i===0?'style="visibility:hidden"':''} onclick="quizPrev()">← Précédent</button>
+      <button class="btn" ${canNext?'':'disabled style="opacity:.4;cursor:not-allowed"'} onclick="quizNext()">
+        ${lastStep?'Voir mon diagnostic':'Suivant'}</button>
+    </div>
+  </div></section>`;
+}
+function pickOpt(k,j){ quizState.answers[k]=j; drawQuizStep(); }
+function pickSeg(f,v){ quizState[f]=v; drawQuizStep(); }
+function quizPrev(){ if(quizState.idx>0){quizState.idx--; drawQuizStep();} }
+function quizNext(){
+  const total = QUIZ.length+2;
+  if(quizState.idx < total-1){ quizState.idx++; drawQuizStep(); }
+  else { drawQuizResult(); }
+}
+function computeScore(){ return QUIZ.reduce((s,q)=> s + QUIZ.find(x=>x.k===q.k).o[quizState.answers[q.k]][1], 0); }
+function drawQuizResult(){
+  const score = computeScore();
+  const pi = palierIndex(score);
+  const pal = PALIERS[pi];
+  const ordo = (ORDO[quizState.vertical]||ORDO["Dirigeants / Codir"])[pi];
+  const markerPos = Math.round((score/24)*100);
+  app.innerHTML = `<section class="body"><div class="wrap tool">
+    <button class="link-back" onclick="go('home')">← La Clinique</button>
+    <div class="tag">🩺 Votre diagnostic</div>
+    <h2>Votre diagnostic : <span class="badge-sev" style="background:${pal.color}">${pal.name}</span></h2>
+    <p class="muted">Score de maturité : <strong>${score}/24</strong> — secteur : ${esc(quizState.vertical)} · ${esc(quizState.size)}</p>
+    <div class="gauge"><i style="left:${markerPos}%"></i></div>
+    <p style="margin-top:14px">${esc(pal.desc)}</p>
+    <div class="ordonnance">
+      <div class="q-num">💊 L'ordonnance du Dr Digital</div>
+      <p style="margin:.5em 0 1em">${esc(ordo.txt)}</p>
+      <div id="ordo-cta" class="locked">
+        <a class="btn block" href="${ordo.cta.href}" target="_blank" rel="noopener">${esc(ordo.cta.label)}</a>
+      </div>
+      <div class="capture" id="cap">
+        <strong>Recevez votre bilan complet + votre ordonnance détaillée par email.</strong>
+        <div class="field"><label>Prénom + Nom *</label><input id="c_name" placeholder="Camille Martin"/></div>
+        <div class="field"><label>Email professionnel *</label><input id="c_email" type="email" placeholder="vous@entreprise.fr"/></div>
+        <div class="field"><label>Entreprise *</label><input id="c_company" placeholder="Nom de votre entreprise"/></div>
+        <label class="consent"><input type="checkbox" id="c_consent"/>
+          <span>J'accepte que Nexperio traite ces données pour m'envoyer mon Bilan de Santé IA et, le cas échéant, des communications de Nexperio et docdigital.fr en lien avec mes résultats. Conservation 36 mois, suppression sur demande à contact@nexperio.com.</span></label>
+        <button class="btn block" onclick="submitQuiz(${score},${pi})">Recevoir mon ordonnance</button>
+        <div class="err" id="c_err">Merci de renseigner un nom, un email valide et de cocher le consentement.</div>
+      </div>
+    </div>
+  </div></section>`;
+}
+async function submitQuiz(score,pi){
+  const name=val("c_name"), email=val("c_email"), company=val("c_company"), consent=document.getElementById("c_consent").checked;
+  const err=document.getElementById("c_err");
+  if(!name || !emailOk(email) || !company || !consent){ err.style.display="block"; return; }
+  err.style.display="none";
+  const sizeShort = quizState.size.split(" ")[0];
+  const row = {
+    email, full_name:name, company, vertical:quizState.vertical, company_size:sizeShort,
+    magnet_key:"bilan_sante_ia_A1", source:"leadmagnets.nexperio", consent:true, consent_at:new Date().toISOString(),
+    utm:getUTM(),
+    score:{ total:score, max:24, palier:PALIERS[pi].name, answers:quizState.answers,
+            vertical:quizState.vertical, taille:quizState.size, temps_sec:Math.round((Date.now()-quizState.startTs)/1000) }
+  };
+  await saveLead(row);
+  unlockOrdonnance("Merci ! Votre ordonnance détaillée arrive par email. En attendant, votre première action :");
+}
+function unlockOrdonnance(msg){
+  document.getElementById("ordo-cta").classList.remove("locked");
+  const cap=document.getElementById("cap");
+  cap.innerHTML = `<div style="display:flex;gap:8px;align-items:center;color:var(--ok);font-weight:700"><span>✅</span><span>${esc(msg)}</span></div>`;
+}
+
+/* ---------------- Calculators (shared capture-gated result) ---------------- */
+function val(id){ return (document.getElementById(id)||{value:""}).value.trim(); }
+function num(id){ const n=parseFloat(String(val(id)).replace(",",".")); return isNaN(n)?0:n; }
+function calcCaptureBlock(fnName){
+  return `<div class="capture" id="cap">
+      <strong>Débloquez votre résultat détaillé + les repères sectoriels par email.</strong>
+      <div class="row2">
+        <div class="field"><label>Prénom + Nom *</label><input id="c_name" placeholder="Camille Martin"/></div>
+        <div class="field"><label>Email professionnel *</label><input id="c_email" type="email" placeholder="vous@entreprise.fr"/></div>
+      </div>
+      <div class="field"><label>Entreprise</label><input id="c_company" placeholder="(optionnel)"/></div>
+      <label class="consent"><input type="checkbox" id="c_consent"/>
+        <span>J'accepte que Nexperio traite ces données pour m'envoyer le résultat détaillé et, le cas échéant, des communications en lien. Conservation 36 mois, suppression sur demande à contact@nexperio.com.</span></label>
+      <button class="btn block" onclick="${fnName}()">Débloquer mon résultat</button>
+      <div class="err" id="c_err">Nom, email valide et consentement requis.</div>
+    </div>`;
+}
+async function calcSubmit(magnet_key, vertical, payload){
+  const name=val("c_name"), email=val("c_email"), company=val("c_company"), consent=document.getElementById("c_consent").checked;
+  const err=document.getElementById("c_err");
+  if(!name || !emailOk(email) || !consent){ err.style.display="block"; return false; }
+  err.style.display="none";
+  await saveLead({ email, full_name:name, company:company||null, vertical, company_size:null,
+    magnet_key, source:"leadmagnets.nexperio", consent:true, consent_at:new Date().toISOString(),
+    utm:getUTM(), score:payload });
+  return true;
+}
+function toolShell(tag,title,accroche,inner){
+  return `<section class="body"><div class="wrap tool">
+    <button class="link-back" onclick="go('home')">← La Clinique</button>
+    <div class="tag">${tag}</div><h2>${esc(title)}</h2>
+    <p class="muted">${esc(accroche)}</p>${inner}</div></section>`;
+}
+
+/* B1 — Marge & Pricing eCommerce */
+function renderMarge(){
+  app.innerHTML = toolShell("💶 Calculateur","Marge &amp; Pricing eCommerce","Votre prix de vente tue-t-il votre marge sans que vous le sachiez ?",
+   `<div class="row2">
+      <div class="field"><label>Prix de vente TTC (€)</label><input id="m_prix" value="29.90"/></div>
+      <div class="field"><label>Coût d'achat / fabrication (€)</label><input id="m_cout" value="12"/></div>
+      <div class="field"><label>Frais de livraison supportés (€)</label><input id="m_liv" value="4.90"/></div>
+      <div class="field"><label>Frais marketplace + paiement (%)</label><input id="m_pay" value="8"/></div>
+      <div class="field"><label>Taux de retour produits (%)</label><input id="m_ret" value="5"/></div>
+      <div class="field"><label>Budget pub mensuel (€)</label><input id="m_ads" value="800"/></div>
+      <div class="field"><label>Commandes / mois</label><input id="m_nb" value="150"/></div>
+    </div>
+    <button class="btn teal" onclick="runMarge()">Calculer ma marge réelle</button>
+    <div id="m_out" class="hidden" style="margin-top:22px"></div>`);
+}
+function runMarge(){
+  const prix=num("m_prix"),cout=num("m_cout"),liv=num("m_liv"),payp=num("m_pay"),retp=num("m_ret"),ads=num("m_ads"),nb=num("m_nb")||1;
+  const mbu = prix - cout - liv - (prix*payp/100);
+  const cru = mbu*(retp/100);
+  const cau = ads/nb;
+  const mnu = mbu - cru - cau;
+  const mnp = prix? (mnu/prix)*100 : 0;
+  const camois = prix*nb, mnmois = mnu*nb, coutret = cru*nb;
+  let msg,cta;
+  if(mnp<10){msg="Votre marge est sous respiration artificielle : chaque commande supplémentaire vous rapproche du seuil critique. Une intervention sur votre pricing et vos coûts cachés est urgente.";cta={href:"https://www.nexperio.com",label:"Demander mon audit eCommerce gratuit 48h"};}
+  else if(mnp<20){msg="Votre marge tient mais reste fragile face à une hausse des coûts pub ou logistique.";cta={href:"https://www.nexperio.com",label:"Demander mon audit eCommerce gratuit 48h"};}
+  else {msg="Votre marge est saine : passez en pilotage continu pour la garder.";cta={href:"https://nexperio.tech",label:"Découvrir l'outil Pricing (nexperio.tech)"};}
+  const payload={prix_vente:prix,cout_achat:cout,frais_livraison:liv,frais_paiement_pct:payp,taux_retour_pct:retp,budget_ads:ads,nb_commandes:nb,
+    marge_nette_unitaire:round2(mnu),marge_nette_pct:round2(mnp),marge_nette_mensuelle:round2(mnmois),cta:cta.label};
+  const out=document.getElementById("m_out"); out.classList.remove("hidden");
+  out.innerHTML = `<div class="ordonnance">
+    <div class="q-num">Votre diagnostic de marge</div>
+    <div class="result-nums locked" id="res">
+      <div class="stat"><div class="v">${eur(mnu)}</div><div class="l">Marge nette réelle / commande</div></div>
+      <div class="stat"><div class="v">${pct(mnp)}</div><div class="l">Marge nette réelle (repère sain : > 20-25%)</div></div>
+      <div class="stat"><div class="v">${eur(coutret)}</div><div class="l">Coût des retours / mois</div></div>
+      <div class="stat"><div class="v">${eur(cau)}</div><div class="l">Coût pub / commande</div></div>
+      <div class="stat" style="grid-column:1/-1"><div class="v">${eur(mnmois)}</div><div class="l">Marge nette mensuelle totale — sur un CA de ${eur(camois)}</div></div>
+    </div>
+    <div id="ordo-cta" class="locked"><p style="margin:.4em 0 1em">${esc(msg)}</p>
+      <a class="btn block" href="${cta.href}" target="_blank" rel="noopener">${esc(cta.label)}</a></div>
+    ${calcCaptureBlock("submitMarge")}</div>`;
+  window.__margePayload={payload,vertical:"eCommerce / Retail"};
+  scrollTo(0,document.body.scrollHeight);
+}
+async function submitMarge(){ if(await calcSubmit("calculateur_marge_pricing_ecommerce_B1",__margePayload.vertical,__margePayload.payload)) unlockCalc(); }
+
+/* B2 — Coût caché du recrutement */
+function renderRecrutement(){
+  app.innerHTML = toolShell("🧲 Calculateur","Coût caché du recrutement manuel","Combien vous coûte vraiment un recrutement qui traîne ?",
+   `<div class="row2">
+      <div class="field"><label>Recrutements / an</label><input id="r_nb" value="5"/></div>
+      <div class="field"><label>Temps hebdo RH/manager sur le recrutement (h)</label><input id="r_h" value="6"/></div>
+      <div class="field"><label>Coût horaire chargé du recruteur (€)</label><input id="r_cout" value="35"/></div>
+      <div class="field"><label>Durée moyenne poste vacant (jours)</label><input id="r_dur" value="45"/></div>
+      <div class="field"><label>Coût / jour de poste vacant (€)</label><input id="r_vac" value="250"/></div>
+      <div class="field"><label>Taux d'échec à 6 mois (%)</label><input id="r_ech" value="20"/></div>
+      <div class="field"><label>Coût d'un recrutement raté (€)</label><input id="r_coech" value="4000"/></div>
+    </div>
+    <button class="btn teal" onclick="runRecrut()">Chiffrer mon coût caché</button>
+    <div id="r_out" class="hidden" style="margin-top:22px"></div>`);
+}
+function runRecrut(){
+  const nb=num("r_nb")||1,h=num("r_h"),cout=num("r_cout"),dur=num("r_dur"),vac=num("r_vac"),ech=num("r_ech"),coech=num("r_coech");
+  const semaines=dur/7;
+  const ctInterne=nb*h*semaines*cout;
+  const ctVacant=nb*dur*vac;
+  const ctEchecs=nb*(ech/100)*coech;
+  const total=ctInterne+ctVacant+ctEchecs;
+  const parRec=total/nb;
+  const fort = total>30000;
+  const msg = fort ? "Votre process de recrutement saigne l'entreprise en silence : le temps perdu et les postes vacants coûtent plus cher qu'un outil de matching automatisé."
+                   : "Votre coût caché reste maîtrisable, mais chaque recrutement supplémentaire l'alourdit. Automatiser le sourcing dès maintenant évite l'engrenage.";
+  const cta={href:"https://www.role2match.com",label:"Découvrir Role2Match (nexperio.tech)"};
+  const payload={nb_recrutements:nb,temps_hebdo_h:h,cout_horaire:cout,duree_vacance_jours:dur,cout_journalier_vacance:vac,taux_echec_pct:ech,cout_moyen_echec:coech,
+    cout_total_annuel:round2(total),cout_par_recrutement:round2(parRec),cta:cta.label};
+  const out=document.getElementById("r_out"); out.classList.remove("hidden");
+  out.innerHTML = `<div class="ordonnance">
+    <div class="q-num">Le coût caché de votre recrutement manuel</div>
+    <div class="result-nums locked">
+      <div class="stat" style="grid-column:1/-1"><div class="v">${eur(total)}<span style="font-size:14px;font-weight:400"> / an</span></div><div class="l">Coût caché total</div></div>
+      <div class="stat"><div class="v">${eur(ctInterne)}</div><div class="l">Temps interne mobilisé</div></div>
+      <div class="stat"><div class="v">${eur(ctVacant)}</div><div class="l">Postes vacants non pourvus</div></div>
+      <div class="stat"><div class="v">${eur(ctEchecs)}</div><div class="l">Recrutements ratés à refaire</div></div>
+      <div class="stat"><div class="v">${eur(parRec)}</div><div class="l">Coût réel moyen / poste</div></div>
+    </div>
+    <div id="ordo-cta" class="locked"><p style="margin:.4em 0 1em">${esc(msg)}</p>
+      <a class="btn block" href="${cta.href}" target="_blank" rel="noopener">${esc(cta.label)}</a></div>
+    ${calcCaptureBlock("submitRecrut")}</div>`;
+  window.__recrutPayload={payload,vertical:"Recrutement / RH"};
+  scrollTo(0,document.body.scrollHeight);
+}
+async function submitRecrut(){ if(await calcSubmit("calculateur_cout_recrutement_B2",__recrutPayload.vertical,__recrutPayload.payload)) unlockCalc(); }
+
+/* B3 — ROI automatisation */
+function renderRoi(){
+  app.innerHTML = toolShell("🤖 Calculateur","ROI de l'automatisation","Combien vous coûtent les questions que vous répétez tous les jours ?",
+   `<div class="field"><label>Secteur (optionnel)</label>
+      <select id="a_vert"><option value="">— Non précisé —</option>${VERTICALS.map(v=>`<option>${esc(v)}</option>`).join("")}</select></div>
+    <div class="row2">
+      <div class="field"><label>Messages/appels/emails clients / semaine</label><input id="a_msg" value="100"/></div>
+      <div class="field"><label>% de questions répétitives</label><input id="a_rep" value="60"/></div>
+      <div class="field"><label>Temps moyen / message (min)</label><input id="a_tps" value="6"/></div>
+      <div class="field"><label>Coût horaire chargé (€)</label><input id="a_cout" value="25"/></div>
+      <div class="field"><label>Taux d'automatisation visé (%)</label><input id="a_auto" value="70"/></div>
+      <div class="field"><label>Budget mensuel outil (€)</label><input id="a_bud" value="50"/><div class="hint">Votre estimation, pas un tarif Nexperio.</div></div>
+    </div>
+    <button class="btn teal" onclick="runRoi()">Calculer mon ROI</button>
+    <div id="a_out" class="hidden" style="margin-top:22px"></div>`);
+}
+function runRoi(){
+  const msg=num("a_msg"),rep=num("a_rep"),tps=num("a_tps"),cout=num("a_cout"),auto=num("a_auto"),bud=num("a_bud");
+  const volRep=msg*(rep/100);
+  const volAuto=volRep*(auto/100);
+  const tpsEcoH=volAuto*tps/60;
+  const ecoHebdo=tpsEcoH*cout;
+  const ecoAn=ecoHebdo*52;
+  const coutOutilAn=bud*12;
+  const roiNet=ecoAn-coutOutilAn;
+  const roiPct= coutOutilAn? (roiNet/coutOutilAn)*100 : 0;
+  const delai= (ecoHebdo*4.33)>0 ? bud/(ecoHebdo*4.33) : 0;
+  const positif = roiPct>0;
+  const message = positif ? "Vos équipes répondent en boucle aux mêmes questions : c'est du temps qui pourrait être libéré dès aujourd'hui. Testez votre chatbot en 5 minutes et voyez le résultat en conditions réelles."
+                          : "Votre volume actuel ne justifie pas encore un investissement lourd, mais un chatbot simple à tester peut déjà absorber le pic de questions répétitives.";
+  const cta={href:"https://www.atelierduchatbot.com",label:"Tester l'Atelier du Chatbot (5 min)"};
+  const vertical=val("a_vert")||null;
+  const payload={messages_semaine:msg,pct_repetitif:rep,temps_traitement_min:tps,cout_horaire:cout,taux_automatisation:auto,budget_mensuel_outil:bud,
+    temps_economise_hebdo_h:round2(tpsEcoH),economie_annuelle_brute:round2(ecoAn),roi_pct:round2(roiPct),delai_rentabilite_mois:round2(delai),cta:cta.label};
+  const out=document.getElementById("a_out"); out.classList.remove("hidden");
+  out.innerHTML = `<div class="ordonnance">
+    <div class="q-num">Le ROI de votre automatisation</div>
+    <div class="result-nums locked">
+      <div class="stat"><div class="v">${round2(tpsEcoH).toLocaleString("fr-FR")} h</div><div class="l">Temps libéré / semaine</div></div>
+      <div class="stat"><div class="v">${eur(ecoAn)}</div><div class="l">Économie annuelle estimée</div></div>
+      <div class="stat"><div class="v">${pct(roiPct)}</div><div class="l">Retour sur investissement</div></div>
+      <div class="stat"><div class="v">${delai>0?round2(delai).toLocaleString("fr-FR")+" mois":"—"}</div><div class="l">Délai de rentabilité</div></div>
+    </div>
+    <div id="ordo-cta" class="locked"><p style="margin:.4em 0 1em">${esc(message)}</p>
+      <a class="btn block" href="${cta.href}" target="_blank" rel="noopener">${esc(cta.label)}</a></div>
+    ${calcCaptureBlock("submitRoi")}</div>`;
+  window.__roiPayload={payload,vertical};
+  scrollTo(0,document.body.scrollHeight);
+}
+async function submitRoi(){ if(await calcSubmit("calculateur_roi_automatisation_B3",__roiPayload.vertical,__roiPayload.payload)) unlockCalc(); }
+
+function unlockCalc(){
+  document.querySelectorAll(".locked").forEach(e=>e.classList.remove("locked"));
+  const cap=document.getElementById("cap");
+  if(cap) cap.innerHTML = `<div style="display:flex;gap:8px;align-items:center;color:var(--ok);font-weight:700"><span>✅</span><span>Résultat débloqué. Le détail complet arrive aussi par email.</span></div>`;
+}
+function round2(n){ return Math.round(n*100)/100; }
+
+/* boot */
+router();
+</script>
+</body>
+</html>
